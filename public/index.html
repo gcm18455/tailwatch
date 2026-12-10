@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailWatch — Solana long-tail risk scanner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>TailWatch <span>— Solana long-tail risk scanner</span></h1>
+  <p class="sub">An autonomous agent that scans new Solana pools, scores their risk, gives a verdict, and logs every decision. Data: CoinGecko.</p>
+  <p><span id="modeBadge" class="badge public">…</span> <span id="statusLine" class="muted">connecting…</span></p>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <button id="scanBtn">▶ Run scan now</button>
+      <span id="scanInfo" class="muted">No scan yet.</span>
+    </div>
+    <div class="chips">
+      <div class="chip avoid"><b id="cAvoid">–</b>Avoid</div>
+      <div class="chip deep"><b id="cDeep">–</b>Deep-dive</div>
+      <div class="chip watch"><b id="cWatch">–</b>Watch</div>
+      <div class="chip"><b id="cPools">–</b>pools scored</div>
+    </div>
+    <p id="scanErrors" class="muted"></p>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin:0">Latest verdicts</h2>
+    <p class="muted">Risk scores are computed by TailWatch from CoinGecko data — they are <b>not</b> CoinGecko scores. Higher = riskier. Avoid ≥ 65, Deep-dive 40–64, Watch &lt; 40.</p>
+    <div id="cards" class="cards"><p class="muted">No decisions yet — run a scan.</p></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin:0">Decision log</h2>
+    <p class="muted">Every verdict with its reasons and the exact CoinGecko field each number came from.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Token</th><th>Score</th><th>Verdict</th><th>Top reason</th></tr></thead>
+      <tbody id="logBody"><tr><td colspan="5" class="muted">No decisions logged yet.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="walletPanel">
+    <h2 style="margin:0">Wallet watch</h2>
+    <p class="muted">Paste a Solana wallet address. TailWatch reads its token accounts via public Solana RPC, prices holdings with CoinGecko, and tracks value vs the first snapshot. New/unlisted tokens may show as unpriced — that is real missing data, not a zero.</p>
+    <div class="row">
+      <input id="walletInput" type="text" placeholder="Solana wallet address (base58)">
+      <button id="walletBtn">Watch wallet</button>
+    </div>
+    <div id="walletOut" style="margin-top:12px"></div>
+  </section>
+</main>
+<footer>
+  <p>Market data: CoinGecko (CoinGecko API / GeckoTerminal on-chain data). Wallet balances: Solana JSON-RPC (public endpoint). Risk scores, verdicts and PnL-vs-baseline are computed by TailWatch and are not CoinGecko data. Nothing here is financial advice.</p>
+  <p id="degradedNote"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
